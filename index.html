@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lora's Sushi online ordering system with Wolt-ready checkout integration.">
+  <title>Lora's Sushi | Online Ordering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Lora's Sushi home">
+      <span class="brand-mark">LS</span>
+      <span>
+        <strong>Lora's Sushi</strong>
+        <small>Ghost kitchen Skopje</small>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="#menu">Menu</a>
+      <a href="#gift-box">Gift box</a>
+      <a href="#checkout-flow">Wolt flow</a>
+      <a href="admin.html">Kitchen</a>
+    </nav>
+    <button class="cart-button" id="open-cart" type="button" aria-label="Open cart">
+      <span>Cart</span>
+      <strong id="cart-count">0</strong>
+    </button>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Fresh cooked sushi, packed for delivery</p>
+        <h1>Order Lora's Sushi from a faster, cleaner website checkout.</h1>
+        <p class="hero-text">Build your order here, send the complete order payload to the backend, and connect it to Wolt checkout as soon as Wolt enables external checkout access for the venue.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#menu">Start order</a>
+          <a class="btn secondary" href="#checkout-flow">See integration</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>15:30 - 21:45</dt><dd>Kitchen hours</dd></div>
+          <div><dt>MKD</dt><dd>Local pricing</dd></div>
+          <div><dt>Wolt-ready</dt><dd>API adapter included</dd></div>
+        </dl>
+      </div>
+      <div class="hero-media">
+        <img src="assets/img/sushi-hero.png" alt="Premium sushi platter by Lora's Sushi">
+      </div>
+    </section>
+
+    <section class="section menu-section" id="menu">
+      <div class="section-head">
+        <p class="eyebrow">Shop</p>
+        <h2>Menu</h2>
+        <p>Simple, fast ordering with clear item totals and a cart that can be submitted to a real checkout backend.</p>
+      </div>
+      <div class="filters" id="filters"></div>
+      <div class="menu-grid" id="menu-grid"></div>
+    </section>
+
+    <section class="section gift-section" id="gift-box">
+      <div class="gift-card">
+        <div>
+          <p class="eyebrow">Custom order</p>
+          <h2>Gift box builder</h2>
+          <p>Choose a box size, add a personal note, and send the custom item with the same checkout payload as normal menu items.</p>
+        </div>
+        <form class="gift-form" id="gift-form">
+          <label>
+            Box size
+            <select id="gift-size">
+              <option value="340|8">8 pieces - 340 MKD</option>
+              <option value="620|16">16 pieces - 620 MKD</option>
+              <option value="890|24">24 pieces - 890 MKD</option>
+            </select>
+          </label>
+          <label>
+            Message
+            <input id="gift-message" type="text" maxlength="100" placeholder="Birthday note, name, or allergy note">
+          </label>
+          <button class="btn primary" type="submit">Add gift box</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section flow-section" id="checkout-flow">
+      <div class="section-head">
+        <p class="eyebrow">Integration</p>
+        <h2>How the checkout is wired</h2>
+        <p>The demo runs without secrets. Production switches to live Wolt access from environment variables, safely on the server.</p>
+      </div>
+      <div class="flow-grid">
+        <article>
+          <span>1</span>
+          <h3>Website cart</h3>
+          <p>Customer selects menu items and enters delivery/contact details.</p>
+        </article>
+        <article>
+          <span>2</span>
+          <h3>Server adapter</h3>
+          <p>Netlify Functions for demo or PHP on cPanel receives the order payload.</p>
+        </article>
+        <article>
+          <span>3</span>
+          <h3>Wolt checkout</h3>
+          <p>With official Wolt checkout credentials, the server returns the Wolt payment URL.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <aside class="cart-panel" id="cart-panel" aria-hidden="true">
+    <div class="cart-backdrop" id="close-cart-backdrop"></div>
+    <div class="cart-sheet" role="dialog" aria-labelledby="cart-title">
+      <div class="cart-header">
+        <h2 id="cart-title">Your order</h2>
+        <button id="close-cart" type="button" aria-label="Close cart">x</button>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+      <form class="checkout-form" id="checkout-form">
+        <h3>Delivery details</h3>
+        <label>Full name <input id="customer-name" type="text" autocomplete="name" required></label>
+        <label>Phone <input id="customer-phone" type="tel" autocomplete="tel" required></label>
+        <label>Delivery address <input id="customer-address" type="text" autocomplete="street-address" required></label>
+        <label>Notes <textarea id="customer-notes" rows="3" placeholder="Allergies, building entrance, delivery note"></textarea></label>
+        <div class="totals">
+          <span>Total</span>
+          <strong id="cart-total">0 MKD</strong>
+        </div>
+        <button class="btn wolt" id="pay-wolt" type="submit">Pay with Wolt</button>
+        <p class="status" id="checkout-status"></p>
+      </form>
+    </div>
+  </aside>
+
+  <footer class="footer">
+    <div>
+      <strong>Lora's Sushi</strong>
+      <p>Built for Netlify demo hosting and zemi.mk cPanel production hosting.</p>
+    </div>
+    <a href="README.md">Setup README</a>
+  </footer>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

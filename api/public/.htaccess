@@ -1,0 +1,3 @@
+RewriteEngine On
+RewriteRule ^create-checkout$ create-checkout.php [L]
+RewriteRule ^orders$ orders.php [L]

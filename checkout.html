@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | Lora's Sushi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="checkout-page">
+  <main class="checkout-card">
+    <p class="eyebrow">Demo checkout</p>
+    <h1>Wolt checkout handoff</h1>
+    <p>This page represents the URL Wolt would return in live mode. In demo mode it lets you show the complete order path without using real payment credentials.</p>
+    <div class="order-summary" id="checkout-summary"></div>
+    <button class="btn wolt" id="confirm-demo-payment" type="button">Confirm demo payment</button>
+    <p class="success-box" id="payment-result" hidden>Demo payment confirmed. In production, this confirmation must come from Wolt's webhook or checkout callback.</p>
+    <p><a class="btn secondary" href="index.html">Back to shop</a></p>
+  </main>
+  <script src="assets/checkout.js"></script>
+</body>
+</html>

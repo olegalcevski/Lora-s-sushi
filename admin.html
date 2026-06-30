@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kitchen Dashboard | Lora's Sushi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="admin-page">
+  <main class="admin-shell">
+    <p class="eyebrow">Kitchen</p>
+    <h1>Order dashboard</h1>
+    <p>For Netlify demo, this reads demo-paid orders from the browser. On cPanel production, enter the admin token from your environment file to read MySQL orders.</p>
+    <div class="admin-toolbar">
+      <label>Admin token <input id="admin-token" type="password" placeholder="Production only"></label>
+      <button class="btn primary" id="load-orders" type="button">Load orders</button>
+      <a class="btn secondary" href="index.html">Shop</a>
+    </div>
+    <div class="orders-table" id="orders-table"></div>
+  </main>
+  <script src="assets/config.js"></script>
+  <script src="assets/admin.js"></script>
+</body>
+</html>
